@@ -1,0 +1,145 @@
+:root {
+  --bg: #0f1216;
+  --panel: #171b21;
+  --line: #2a3038;
+  --text: #e6e9ee;
+  --muted: #8b95a3;
+  --accent: #3fa7ff;
+  --ok: #3fcf8e;
+  --warn: #f2b84b;
+  --err: #ff6b6b;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.topbar h1 { font-size: 18px; margin: 0; font-weight: 600; }
+
+.badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.badge.ok { color: var(--ok); border-color: var(--ok); }
+.badge.err { color: var(--err); border-color: var(--err); }
+
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px 1fr 280px;
+  gap: 14px;
+  padding: 14px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-width: 0;
+}
+
+.controls { display: flex; flex-direction: column; gap: 6px; }
+.controls label { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.controls label.check {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--text); font-size: 13px; margin-top: 10px;
+}
+
+select, button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: #0f1318;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+select:disabled, button:disabled { opacity: .45; cursor: not-allowed; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #04121f; font-weight: 600; }
+
+.row { display: flex; gap: 6px; margin-top: 12px; }
+.row button { flex: 1; padding: 8px 4px; font-size: 13px; }
+
+.status {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 10px;
+  border-radius: 8px;
+  background: #0f1318;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+.status.ok { border-left-color: var(--ok); color: var(--text); }
+.status.warn { border-left-color: var(--warn); color: var(--warn); }
+.status.error { border-left-color: var(--err); color: var(--err); }
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+#canvas {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  width: auto;
+  height: auto;
+  background: #05070a;
+}
+/* Keep the source <video> rendered (not display:none) but invisible,
+   so requestVideoFrameCallback keeps firing in every browser. */
+.source-video {
+  position: absolute;
+  left: 0; top: 0;
+  width: 2px; height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+.stats h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+.stats h2 + dl, .stats pre { margin-bottom: 16px; }
+.stats dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; margin: 0 0 16px; font-size: 13px; }
+.stats dt { color: var(--muted); }
+.stats dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; word-break: break-word; }
+.stats pre {
+  font-size: 11px;
+  background: #0f1318;
+  border-radius: 8px;
+  padding: 10px;
+  overflow: auto;
+  max-height: 320px;
+  white-space: pre-wrap;
+}
+
+.footer { text-align: center; font-size: 12px; color: var(--muted); padding: 10px; }
+.footer a { color: var(--accent); margin-left: 8px; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .stage { order: -1; min-height: 240px; }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Static web page that opens a webcam, lets you pick a supported resolution and renders the live frames on a canvas.">
+  <title>Webcam Resolution Viewer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%233fa7ff'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%230f1216'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Webcam Resolution Viewer</h1>
+    <span id="secureBadge" class="badge">checking context…</span>
+  </header>
+
+  <main class="layout">
+    <!-- Controls -->
+    <section class="panel controls" aria-label="Camera controls">
+      <button id="startBtn" class="primary" type="button">Start camera</button>
+
+      <label for="deviceSelect">Camera</label>
+      <select id="deviceSelect" disabled></select>
+
+      <label for="resSelect">Resolution</label>
+      <select id="resSelect" disabled></select>
+
+      <label for="fpsSelect">Frame rate</label>
+      <select id="fpsSelect" disabled>
+        <option value="">Auto</option>
+        <option value="15">15 fps</option>
+        <option value="24">24 fps</option>
+        <option value="30">30 fps</option>
+        <option value="60">60 fps</option>
+      </select>
+
+      <label class="check"><input type="checkbox" id="nativeOnly" checked> Native sensor modes only</label>
+      <label class="check"><input type="checkbox" id="mirror" checked> Mirror preview</label>
+
+      <div class="row">
+        <button id="rescanBtn" type="button" disabled>Re-scan</button>
+        <button id="snapBtn" type="button" disabled>Snapshot</button>
+        <button id="stopBtn" type="button" disabled>Stop</button>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite">Click “Start camera” and allow camera access.</div>
+    </section>
+
+    <!-- Render surface -->
+    <section class="panel stage" aria-label="Live preview">
+      <canvas id="canvas" width="640" height="480"></canvas>
+      <!-- Source element: receives the MediaStream; kept in the DOM (not display:none) so frame callbacks keep firing -->
+      <video id="video" class="source-video" playsinline muted autoplay></video>
+    </section>
+
+    <!-- Stats -->
+    <section class="panel stats" aria-label="Live statistics">
+      <h2>Live stats</h2>
+      <dl>
+        <dt>Requested</dt><dd id="stReq">–</dd>
+        <dt>Track settings</dt><dd id="stTrack">–</dd>
+        <dt>Decoded frame</dt><dd id="stVideo">–</dd>
+        <dt>Render FPS</dt><dd id="stFps">–</dd>
+        <dt>Frames rendered</dt><dd id="stFrames">–</dd>
+        <dt>Render loop</dt><dd id="stLoop">–</dd>
+        <dt>Device</dt><dd id="stDev">–</dd>
+      </dl>
+      <h2>Capabilities</h2>
+      <pre id="caps">–</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Runs fully in your browser. No frames leave this page.
+    <a href="docs/technical-details.html">Technical details</a>
+  </footer>
+
+  <!-- Classic scripts (not ES modules) so the page also works when opened from file:// -->
+  <script src="js/resolutions.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
